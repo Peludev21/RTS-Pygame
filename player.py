@@ -11,6 +11,7 @@ class Player:
         # Bucle para agregar las imagenes a sus respectivas listas
         for num in range(1, 3):
             img_right = pygame.image.load(f"images/player/player{num}_oso.png")
+            img_right = pygame.transform.scale(img_right, (56,93))
             img_left = pygame.transform.flip(img_right, True, False)
             self.images_right.append(img_right)
             self.images_left.append(img_left)
@@ -24,6 +25,8 @@ class Player:
         self.gravity = 0
 
         self.rect = self.images_right[self.index].get_rect()
+        self.rect.right = 200
+        self.rect.bottom = 640 - 64
         self.display = display
     def update(self,keys, height, width):
         walk_speed = 10
@@ -31,8 +34,12 @@ class Player:
         self.rect.bottom += self.gravity
         if self.gravity >= 10:
             self.gravity = 10
-        if self.rect.bottom > height - 64:
-            self.rect.bottom = height - 64
+        if self.rect.right > width:
+            self.rect.right = width
+        if self.rect.left < 0:
+            self.rect.left = 0
+        if self.rect.bottom > height - 105:
+            self.rect.bottom = height - 105
             self.jumped = False
         if keys[pygame.K_SPACE] and self.jumped == False:
             self.gravity = -15

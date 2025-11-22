@@ -1,15 +1,21 @@
 import pygame
 from player import Player
-from map import Map
+import json
+from world import World
 
 
 class Main:
     def __init__(self):
         pygame.init()
         # Definimos las dimensiones de la ventana
-        self.width = 640
-        self.height = 640
-        self.display = pygame.display.set_mode((self.width,self.height))
+        with open("levels/level1.json","r") as file:
+            self.world_data = json.load(file)
+        self.info = pygame.display.Info()
+        self.current_w = self.info.current_w
+        self.current_h = self.info.current_h
+        self.width = 1536
+        self.height = 864
+        self.display = pygame.display.set_mode((self.current_w,self.current_h), pygame.FULLSCREEN)
         pygame.display.set_caption('Biblioteca de codigos')
         self.running = True
 
@@ -18,12 +24,14 @@ class Main:
 
         # image y rect de el fondo
         self.image_bg = pygame.image.load('images/bg5.png')
+        self.image_bg = pygame.transform.scale(self.image_bg,(self.width,self.height))
         self.rect_bg = self.image_bg.get_rect()
 
-
     def run(self):
+        print(f"{self.height}x{self.width}")
+        print(f"{self.info.current_h} x {self.info.current_w}")
+        world = World(self.world_data,self.display)
         player1 = Player(self.display)
-        map1 = Map(self.display)
         while self.running:
             self.clock.tick(self.fps)
             pygame.display.update()
@@ -34,11 +42,8 @@ class Main:
             self.display.blit(self.image_bg, self.rect_bg)
             keys = pygame.key.get_pressed()
             player1.update(keys, self.height, self.width)
-            map1.update()
-            map1.draw()
+            world.draw()
             player1.draw()
-
-
         pygame.display.update()
     pygame.quit()
 
