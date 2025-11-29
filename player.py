@@ -1,4 +1,5 @@
 import pygame
+from world import World
 
 class Player:
     def __init__(self, display):
@@ -7,6 +8,7 @@ class Player:
         self.counter = 0
         self.index = 0
         self.direction = 0
+
 
         # Bucle para agregar las imagenes a sus respectivas listas
         for num in range(1, 3):
@@ -23,6 +25,8 @@ class Player:
         self.direction_x = 1
         self.direction_y = 1
         self.gravity = 0
+        self.width = self.image.get_width()
+        self.height = self.image.get_height()
 
         self.rect = self.images_right[self.index].get_rect()
         self.rect.right = 200

@@ -1,4 +1,6 @@
 import pygame
+
+from lava import lava_group
 from player import Player
 import json
 from world import World
@@ -43,6 +45,9 @@ class Main:
             keys = pygame.key.get_pressed()
             player1.update(keys, self.height, self.width)
             world.draw()
+            lava_group.draw(self.display)
+            player1.update(keys, self.height, self.width)
+            lava_group.update()
             player1.draw()
         pygame.display.update()
     pygame.quit()

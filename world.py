@@ -1,4 +1,5 @@
 import pygame
+from lava import Lava, lava_group
 
 
 class World:
@@ -21,6 +22,10 @@ class World:
                     img_rect.y = row_count * self.tile_size
                     tile = (img, img_rect)
                     self.tile_list.append(tile)
+                elif tile == 3:
+                    lava = Lava(col_count * self.tile_size, row_count * self.tile_size + (self.tile_size // 2))
+                    lava_group.add(lava)
+
                 col_count += 1
             row_count += 1
     def draw(self):
